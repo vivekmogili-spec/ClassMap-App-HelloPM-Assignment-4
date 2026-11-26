@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "Test": {
+      "title": "Test",
+      "description": "A diagnostic Class 8 Maths test created by a teacher.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "classSubject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "topics": {
+          "type": "array"
+        },
+        "shareCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[a-z0-9]{6}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["teacherId", "name", "classSubject", "topics", "shareCode", "createdAt"]
+    },
+    "ShareCode": {
+      "title": "ShareCode",
+      "description": "Lookup record mapping a 6-character share code to test metadata for students.",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "classSubject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "topics": { "type": "array" },
+        "shareCode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[a-z0-9]{6}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testId", "teacherId", "name", "classSubject", "topics", "shareCode", "createdAt"]
+    },
+    "NameCount": {
+      "title": "NameCount",
+      "description": "Counter for deduplicating student first names within a single test.",
+      "type": "object",
+      "properties": {
+        "count": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["count", "updatedAt"]
+    },
+    "Attempt": {
+      "title": "Attempt",
+      "description": "A student test attempt (real or teacher-loaded sample).",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 36 },
+        "status": { "type": "string", "enum": ["in_progress", "finished"] },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "finishedAt": { "type": "string", "format": "date-time" },
+        "topicScores": {
+          "type": "object",
+          "properties": {
+            "fractions": { "type": "integer" },
+            "equations": { "type": "integer" },
+            "percentages": { "type": "integer" },
+            "geometry": { "type": "integer" }
+          },
+          "required": ["fractions", "equations", "percentages", "geometry"]
+        },
+        "totalPoints": { "type": "integer" },
+        "isSample": { "type": "boolean" }
+      },
+      "required": ["testId", "teacherId", "studentUid", "studentName", "status", "startedAt", "finishedAt", "topicScores", "totalPoints", "isSample"]
+    },
+    "Response": {
+      "title": "Response",
+      "description": "Single question response inside an attempt.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 20, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topic": { "type": "string", "enum": ["fractions", "equations", "percentages", "geometry"] },
+        "level": { "type": "integer" },
+        "order": { "type": "integer" },
+        "selectedIndex": { "type": "integer" },
+        "correct": { "type": "boolean" },
+        "points": { "type": "integer" }
+      },
+      "required": ["teacherId", "studentUid", "questionId", "topic", "level", "order", "selectedIndex", "correct", "points"]
+    }
+  },
+  "firestore": {
+    "/tests/{testId}": {
+      "schema": { "$ref": "#/entities/Test" },
+      "description": "Tests created by teachers."
+    },
+    "/tests/{testId}/nameCounts/{nameSlug}": {
+      "schema": { "$ref": "#/entities/NameCount" },
+      "description": "Normalized first-name claim counters for duplicate name disambiguation."
+    },
+    "/shareCodes/{shareCode}": {
+      "schema": { "$ref": "#/entities/ShareCode" },
+      "description": "Share code lookup table for student test entry."
+    },
+    "/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/Attempt" },
+      "description": "Student test attempts and sample class attempts."
+    },
+    "/attempts/{attemptId}/responses/{orderId}": {
+      "schema": { "$ref": "#/entities/Response" },
+      "description": "Individual question responses (order 1..12) for an attempt."
+    }
+  }
+}

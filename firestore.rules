@@ -1,0 +1,269 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isTeacherAuth() {
+      return isSignedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidShareCode(code) {
+      return code is string && code.size() == 6 && code.matches('^[a-z0-9]{6}$');
+    }
+
+    function isValidOrderId(orderId) {
+      return orderId is string && orderId.size() >= 1 && orderId.size() <= 2 &&
+        orderId in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+    }
+
+    function isValidTopicsArray(topics) {
+      return topics is list &&
+        topics.size() == 4 &&
+        topics[0] is string &&
+        topics.hasAll(['fractions', 'equations', 'percentages', 'geometry']) &&
+        topics.hasOnly(['fractions', 'equations', 'percentages', 'geometry']);
+    }
+
+    function isValidTopicScores(scores) {
+      return scores is map &&
+        scores.keys().hasAll(['fractions', 'equations', 'percentages', 'geometry']) &&
+        scores.keys().hasOnly(['fractions', 'equations', 'percentages', 'geometry']) &&
+        scores.fractions is int && scores.fractions >= 0 && scores.fractions <= 8 &&
+        scores.equations is int && scores.equations >= 0 && scores.equations <= 8 &&
+        scores.percentages is int && scores.percentages >= 0 && scores.percentages <= 8 &&
+        scores.geometry is int && scores.geometry >= 0 && scores.geometry <= 8;
+    }
+
+    function isValidTest(data) {
+      return data.keys().hasAll(['teacherId', 'name', 'classSubject', 'topics', 'shareCode', 'createdAt']) &&
+        data.keys().hasOnly(['teacherId', 'name', 'classSubject', 'topics', 'shareCode', 'createdAt']) &&
+        isValidId(data.teacherId) &&
+        data.teacherId == request.auth.uid &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.classSubject is string && data.classSubject.size() >= 1 && data.classSubject.size() <= 80 &&
+        isValidTopicsArray(data.topics) &&
+        isValidShareCode(data.shareCode) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidShareCodeDoc(data) {
+      return data.keys().hasAll(['testId', 'teacherId', 'name', 'classSubject', 'topics', 'shareCode', 'createdAt']) &&
+        data.keys().hasOnly(['testId', 'teacherId', 'name', 'classSubject', 'topics', 'shareCode', 'createdAt']) &&
+        isValidId(data.testId) &&
+        isValidId(data.teacherId) &&
+        data.teacherId == request.auth.uid &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+        data.classSubject is string && data.classSubject.size() >= 1 && data.classSubject.size() <= 80 &&
+        isValidTopicsArray(data.topics) &&
+        isValidShareCode(data.shareCode) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidNameCount(data) {
+      return data.keys().hasAll(['count', 'updatedAt']) &&
+        data.keys().hasOnly(['count', 'updatedAt']) &&
+        data.count is int && data.count >= 1 && data.count <= 1000 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAttempt(data) {
+      return data.keys().hasAll([
+          'testId', 'teacherId', 'studentUid', 'studentName', 'status',
+          'startedAt', 'finishedAt', 'topicScores', 'totalPoints', 'isSample'
+        ]) &&
+        data.keys().hasOnly([
+          'testId', 'teacherId', 'studentUid', 'studentName', 'status',
+          'startedAt', 'finishedAt', 'topicScores', 'totalPoints', 'isSample'
+        ]) &&
+        isValidId(data.testId) &&
+        isValidId(data.teacherId) &&
+        isValidId(data.studentUid) &&
+        data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 36 &&
+        data.status in ['in_progress', 'finished'] &&
+        data.startedAt is timestamp &&
+        ((data.status == 'in_progress' && data.finishedAt == null) ||
+         (data.status == 'finished' && data.finishedAt is timestamp)) &&
+        isValidTopicScores(data.topicScores) &&
+        data.totalPoints is int &&
+        data.totalPoints >= 0 && data.totalPoints <= 32 &&
+        data.totalPoints == (data.topicScores.fractions + data.topicScores.equations + data.topicScores.percentages + data.topicScores.geometry) &&
+        data.isSample is bool;
+    }
+
+    function isValidResponse(data, orderId) {
+      return data.keys().hasAll([
+          'teacherId', 'studentUid', 'questionId', 'topic', 'level',
+          'order', 'selectedIndex', 'correct', 'points'
+        ]) &&
+        data.keys().hasOnly([
+          'teacherId', 'studentUid', 'questionId', 'topic', 'level',
+          'order', 'selectedIndex', 'correct', 'points'
+        ]) &&
+        isValidId(data.teacherId) &&
+        isValidId(data.studentUid) &&
+        isValidId(data.questionId) && data.questionId.size() <= 20 &&
+        data.topic in ['fractions', 'equations', 'percentages', 'geometry'] &&
+        data.level is int && data.level in [1, 2, 3] &&
+        data.order is int && data.order >= 1 && data.order <= 12 &&
+        string(data.order) == orderId &&
+        data.selectedIndex is int && data.selectedIndex >= 0 && data.selectedIndex <= 3 &&
+        data.correct is bool &&
+        data.points is int && data.points >= 0 && data.points <= 3 &&
+        ((data.correct == false && data.points == 0) ||
+         (data.correct == true && data.points == data.level));
+    }
+
+    match /tests/{testId} {
+      allow get: if isTeacherAuth() && isValidId(testId) && existing().teacherId == request.auth.uid;
+      allow list: if isTeacherAuth() && existing().teacherId == request.auth.uid;
+      allow create: if isTeacherAuth() &&
+        isValidId(testId) &&
+        isValidTest(incoming()) &&
+        incoming().createdAt == request.time &&
+        existsAfter(/databases/$(database)/documents/shareCodes/$(incoming().shareCode));
+      allow update, delete: if false;
+
+      match /nameCounts/{nameSlug} {
+        allow get: if isSignedIn() && isValidId(testId) && isValidId(nameSlug) &&
+          exists(/databases/$(database)/documents/tests/$(testId));
+        allow list: if false;
+        allow create: if isSignedIn() &&
+          isValidId(testId) &&
+          isValidId(nameSlug) &&
+          isValidNameCount(incoming()) &&
+          incoming().count == 1 &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/tests/$(testId));
+        allow update: if isSignedIn() &&
+          isValidId(testId) &&
+          isValidId(nameSlug) &&
+          isValidNameCount(incoming()) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['count', 'updatedAt']) &&
+          incoming().count == existing().count + 1 &&
+          incoming().updatedAt == request.time;
+        allow delete: if false;
+      }
+    }
+
+    match /shareCodes/{shareCode} {
+      allow get: if isSignedIn() && isValidShareCode(shareCode);
+      allow list: if false;
+      allow create: if isTeacherAuth() &&
+        isValidShareCode(shareCode) &&
+        isValidShareCodeDoc(incoming()) &&
+        incoming().shareCode == shareCode &&
+        incoming().createdAt == request.time &&
+        existsAfter(/databases/$(database)/documents/tests/$(incoming().testId));
+      allow update, delete: if false;
+    }
+
+    match /attempts/{attemptId} {
+      allow get: if isSignedIn() && isValidId(attemptId) &&
+        (existing().teacherId == request.auth.uid || existing().studentUid == request.auth.uid);
+      allow list: if isSignedIn() &&
+        (existing().teacherId == request.auth.uid || existing().studentUid == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+        isValidId(attemptId) &&
+        isValidAttempt(incoming()) &&
+        incoming().startedAt == request.time &&
+        exists(/databases/$(database)/documents/tests/$(incoming().testId)) &&
+        get(/databases/$(database)/documents/tests/$(incoming().testId)).data.teacherId == incoming().teacherId &&
+        (
+          (incoming().isSample == false &&
+           incoming().studentUid == request.auth.uid &&
+           incoming().status == 'in_progress' &&
+           incoming().finishedAt == null &&
+           incoming().totalPoints == 0) ||
+          (isTeacherAuth() &&
+           incoming().isSample == true &&
+           incoming().teacherId == request.auth.uid &&
+           incoming().studentUid == request.auth.uid &&
+           incoming().status == 'finished' &&
+           incoming().finishedAt == request.time)
+        );
+
+      allow update: if isSignedIn() &&
+        isValidId(attemptId) &&
+        isValidAttempt(incoming()) &&
+        existing().status == 'in_progress' &&
+        existing().isSample == false &&
+        incoming().studentUid == existing().studentUid &&
+        incoming().studentUid == request.auth.uid &&
+        incoming().testId == existing().testId &&
+        incoming().teacherId == existing().teacherId &&
+        incoming().studentName == existing().studentName &&
+        incoming().startedAt == existing().startedAt &&
+        incoming().isSample == existing().isSample &&
+        (
+          (incoming().status == 'in_progress' &&
+           incoming().finishedAt == null &&
+           incoming().diff(existing()).affectedKeys().hasOnly(['topicScores', 'totalPoints'])) ||
+          (incoming().status == 'finished' &&
+           incoming().finishedAt == request.time &&
+           incoming().diff(existing()).affectedKeys().hasOnly(['status', 'finishedAt', 'topicScores', 'totalPoints']))
+        );
+
+      allow delete: if isTeacherAuth() &&
+        isValidId(attemptId) &&
+        existing().teacherId == request.auth.uid &&
+        existing().isSample == true;
+
+      match /responses/{orderId} {
+        allow get: if isSignedIn() &&
+          isValidId(attemptId) &&
+          isValidOrderId(orderId) &&
+          (get(/databases/$(database)/documents/attempts/$(attemptId)).data.teacherId == request.auth.uid ||
+           get(/databases/$(database)/documents/attempts/$(attemptId)).data.studentUid == request.auth.uid);
+
+        allow list: if isSignedIn() &&
+          (existing().teacherId == request.auth.uid || existing().studentUid == request.auth.uid);
+
+        allow create: if isSignedIn() &&
+          isValidId(attemptId) &&
+          isValidOrderId(orderId) &&
+          isValidResponse(incoming(), orderId) &&
+          exists(/databases/$(database)/documents/attempts/$(attemptId)) &&
+          get(/databases/$(database)/documents/attempts/$(attemptId)).data.teacherId == incoming().teacherId &&
+          get(/databases/$(database)/documents/attempts/$(attemptId)).data.studentUid == incoming().studentUid &&
+          (
+            (get(/databases/$(database)/documents/attempts/$(attemptId)).data.isSample == false &&
+             get(/databases/$(database)/documents/attempts/$(attemptId)).data.studentUid == request.auth.uid &&
+             get(/databases/$(database)/documents/attempts/$(attemptId)).data.status == 'in_progress') ||
+            (isTeacherAuth() &&
+             get(/databases/$(database)/documents/attempts/$(attemptId)).data.isSample == true &&
+             get(/databases/$(database)/documents/attempts/$(attemptId)).data.teacherId == request.auth.uid)
+          );
+
+        allow update: if false;
+
+        allow delete: if isTeacherAuth() &&
+          isValidId(attemptId) &&
+          isValidOrderId(orderId) &&
+          existing().teacherId == request.auth.uid &&
+          get(/databases/$(database)/documents/attempts/$(attemptId)).data.isSample == true;
+      }
+    }
+  }
+}

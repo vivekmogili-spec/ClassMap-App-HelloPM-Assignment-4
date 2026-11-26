@@ -1,0 +1,6 @@
+{
+  "name": "ClassMap",
+  "description": "Diagnostic Class 8 Maths assessment and topic-level class map for teachers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

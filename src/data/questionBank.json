@@ -1,0 +1,684 @@
+{
+  "class": "Class 8 Maths",
+  "topics": {
+    "fractions": "Fractions & rational numbers",
+    "equations": "Linear equations",
+    "percentages": "Percentages & ratios",
+    "geometry": "Geometry & area"
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "fractions",
+      "level": 1,
+      "question": "What is 1/2 + 1/4?",
+      "options": [
+        "2/4",
+        "2/6",
+        "3/4",
+        "1/6"
+      ],
+      "correct_index": 2,
+      "explanation": "1/2 = 2/4, so 2/4 + 1/4 = 3/4."
+    },
+    {
+      "id": "q02",
+      "topic": "fractions",
+      "level": 1,
+      "question": "Which is greater: 3/5 or 2/5?",
+      "options": [
+        "2/5",
+        "They are equal",
+        "Cannot be said",
+        "3/5"
+      ],
+      "correct_index": 3,
+      "explanation": "Same denominator, so the bigger numerator is greater."
+    },
+    {
+      "id": "q03",
+      "topic": "fractions",
+      "level": 1,
+      "question": "Simplify 12/18.",
+      "options": [
+        "3/4",
+        "2/3",
+        "4/9",
+        "1/2"
+      ],
+      "correct_index": 1,
+      "explanation": "Divide top and bottom by 6."
+    },
+    {
+      "id": "q04",
+      "topic": "fractions",
+      "level": 1,
+      "question": "What is the reciprocal of 5/7?",
+      "options": [
+        "1/35",
+        "5/7",
+        "7/5",
+        "-5/7"
+      ],
+      "correct_index": 2,
+      "explanation": "Flip the fraction."
+    },
+    {
+      "id": "q05",
+      "topic": "fractions",
+      "level": 2,
+      "question": "What is 2/3 + 3/4?",
+      "options": [
+        "6/12",
+        "17/12",
+        "5/7",
+        "5/12"
+      ],
+      "correct_index": 1,
+      "explanation": "LCD is 12: 8/12 + 9/12 = 17/12."
+    },
+    {
+      "id": "q06",
+      "topic": "fractions",
+      "level": 2,
+      "question": "What is 5/6 - 1/3?",
+      "options": [
+        "2/3",
+        "1/6",
+        "1/2",
+        "4/3"
+      ],
+      "correct_index": 2,
+      "explanation": "1/3 = 2/6, so 5/6 - 2/6 = 3/6 = 1/2."
+    },
+    {
+      "id": "q07",
+      "topic": "fractions",
+      "level": 2,
+      "question": "What is 3/4 x 8/9?",
+      "options": [
+        "11/13",
+        "3/2",
+        "27/32",
+        "2/3"
+      ],
+      "correct_index": 3,
+      "explanation": "24/36 simplifies to 2/3."
+    },
+    {
+      "id": "q08",
+      "topic": "fractions",
+      "level": 2,
+      "question": "Which fraction lies between 1/4 and 1/2?",
+      "options": [
+        "3/4",
+        "3/8",
+        "5/8",
+        "1/8"
+      ],
+      "correct_index": 1,
+      "explanation": "1/4 = 2/8 and 1/2 = 4/8, so 3/8 lies between."
+    },
+    {
+      "id": "q09",
+      "topic": "fractions",
+      "level": 3,
+      "question": "What is (-3/5) divided by (9/10)?",
+      "options": [
+        "2/3",
+        "-27/50",
+        "-2/3",
+        "-3/2"
+      ],
+      "correct_index": 2,
+      "explanation": "(-3/5) x (10/9) = -30/45 = -2/3."
+    },
+    {
+      "id": "q10",
+      "topic": "fractions",
+      "level": 3,
+      "question": "What is the sum of the additive inverse of -7/9 and the multiplicative inverse of 2/3?",
+      "options": [
+        "13/18",
+        "-1/9",
+        "13/9",
+        "41/18"
+      ],
+      "correct_index": 3,
+      "explanation": "7/9 + 3/2 = 14/18 + 27/18 = 41/18."
+    },
+    {
+      "id": "q11",
+      "topic": "fractions",
+      "level": 3,
+      "question": "A tank is 2/5 full. Water equal to 1/3 of its capacity is added. What fraction is now full?",
+      "options": [
+        "7/15",
+        "11/15",
+        "3/8",
+        "3/15"
+      ],
+      "correct_index": 1,
+      "explanation": "2/5 + 1/3 = 6/15 + 5/15 = 11/15."
+    },
+    {
+      "id": "q12",
+      "topic": "fractions",
+      "level": 3,
+      "question": "Simplify (1/2 + 1/3) divided by (1/2 - 1/3).",
+      "options": [
+        "6",
+        "1/5",
+        "5/36",
+        "5"
+      ],
+      "correct_index": 3,
+      "explanation": "(5/6) / (1/6) = 5."
+    },
+    {
+      "id": "q13",
+      "topic": "equations",
+      "level": 1,
+      "question": "Solve: x + 7 = 12",
+      "options": [
+        "-5",
+        "4",
+        "5",
+        "19"
+      ],
+      "correct_index": 2,
+      "explanation": "Subtract 7 from both sides."
+    },
+    {
+      "id": "q14",
+      "topic": "equations",
+      "level": 1,
+      "question": "Solve: 3x = 18",
+      "options": [
+        "15",
+        "54",
+        "6",
+        "21"
+      ],
+      "correct_index": 2,
+      "explanation": "Divide both sides by 3."
+    },
+    {
+      "id": "q15",
+      "topic": "equations",
+      "level": 1,
+      "question": "Solve: x - 4 = 9",
+      "options": [
+        "5",
+        "36",
+        "-5",
+        "13"
+      ],
+      "correct_index": 3,
+      "explanation": "Add 4 to both sides."
+    },
+    {
+      "id": "q16",
+      "topic": "equations",
+      "level": 1,
+      "question": "If 2x + 1 = 9, what is x?",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "8"
+      ],
+      "correct_index": 0,
+      "explanation": "2x = 8, so x = 4."
+    },
+    {
+      "id": "q17",
+      "topic": "equations",
+      "level": 2,
+      "question": "Solve: 5x - 3 = 2x + 9",
+      "options": [
+        "4",
+        "6",
+        "2",
+        "3"
+      ],
+      "correct_index": 0,
+      "explanation": "3x = 12, so x = 4."
+    },
+    {
+      "id": "q18",
+      "topic": "equations",
+      "level": 2,
+      "question": "Solve: x/3 + 2 = 5",
+      "options": [
+        "15",
+        "9",
+        "3",
+        "21"
+      ],
+      "correct_index": 1,
+      "explanation": "x/3 = 3, so x = 9."
+    },
+    {
+      "id": "q19",
+      "topic": "equations",
+      "level": 2,
+      "question": "Solve: 4(x - 2) = 12",
+      "options": [
+        "14",
+        "5",
+        "4",
+        "1"
+      ],
+      "correct_index": 1,
+      "explanation": "x - 2 = 3, so x = 5."
+    },
+    {
+      "id": "q20",
+      "topic": "equations",
+      "level": 2,
+      "question": "The sum of two consecutive whole numbers is 37. What is the smaller number?",
+      "options": [
+        "36",
+        "19",
+        "17",
+        "18"
+      ],
+      "correct_index": 3,
+      "explanation": "x + (x+1) = 37, so x = 18."
+    },
+    {
+      "id": "q21",
+      "topic": "equations",
+      "level": 3,
+      "question": "Solve: (2x + 1)/3 = (x + 4)/2",
+      "options": [
+        "10",
+        "5",
+        "2",
+        "-10"
+      ],
+      "correct_index": 0,
+      "explanation": "Cross-multiply: 4x + 2 = 3x + 12, so x = 10."
+    },
+    {
+      "id": "q22",
+      "topic": "equations",
+      "level": 3,
+      "question": "One number is 5 more than twice another. Their sum is 38. What is the smaller number?",
+      "options": [
+        "27",
+        "11",
+        "33",
+        "13"
+      ],
+      "correct_index": 1,
+      "explanation": "x + (2x + 5) = 38, so x = 11."
+    },
+    {
+      "id": "q23",
+      "topic": "equations",
+      "level": 3,
+      "question": "Ravi's age is 3 times Meera's. In 5 years the sum of their ages will be 50. What is Meera's present age?",
+      "options": [
+        "12",
+        "30",
+        "8",
+        "10"
+      ],
+      "correct_index": 3,
+      "explanation": "3x + x + 10 = 50, so x = 10."
+    },
+    {
+      "id": "q24",
+      "topic": "equations",
+      "level": 3,
+      "question": "Solve: 3(2x - 1) = 5x + 4",
+      "options": [
+        "-7",
+        "7",
+        "3",
+        "1"
+      ],
+      "correct_index": 1,
+      "explanation": "6x - 3 = 5x + 4, so x = 7."
+    },
+    {
+      "id": "q25",
+      "topic": "percentages",
+      "level": 1,
+      "question": "What is 50% of 80?",
+      "options": [
+        "30",
+        "40",
+        "50",
+        "20"
+      ],
+      "correct_index": 1,
+      "explanation": "Half of 80 is 40."
+    },
+    {
+      "id": "q26",
+      "topic": "percentages",
+      "level": 1,
+      "question": "Write 3/4 as a percentage.",
+      "options": [
+        "80%",
+        "34%",
+        "60%",
+        "75%"
+      ],
+      "correct_index": 3,
+      "explanation": "3/4 = 0.75 = 75%."
+    },
+    {
+      "id": "q27",
+      "topic": "percentages",
+      "level": 1,
+      "question": "Write the ratio 12:18 in simplest form.",
+      "options": [
+        "2:3",
+        "3:2",
+        "4:5",
+        "1:2"
+      ],
+      "correct_index": 0,
+      "explanation": "Divide both by 6."
+    },
+    {
+      "id": "q28",
+      "topic": "percentages",
+      "level": 1,
+      "question": "What is 10% of 250?",
+      "options": [
+        "25",
+        "2.5",
+        "10",
+        "50"
+      ],
+      "correct_index": 0,
+      "explanation": "Divide 250 by 10."
+    },
+    {
+      "id": "q29",
+      "topic": "percentages",
+      "level": 2,
+      "question": "A shirt costs Rs 800 and gets a 20% discount. What is the sale price?",
+      "options": [
+        "Rs 780",
+        "Rs 160",
+        "Rs 720",
+        "Rs 640"
+      ],
+      "correct_index": 3,
+      "explanation": "Discount = 160, so 800 - 160 = 640."
+    },
+    {
+      "id": "q30",
+      "topic": "percentages",
+      "level": 2,
+      "question": "A price rises from Rs 50 to Rs 60. What is the percentage increase?",
+      "options": [
+        "10%",
+        "20%",
+        "17%",
+        "60%"
+      ],
+      "correct_index": 1,
+      "explanation": "Increase 10 on original 50 = 20%."
+    },
+    {
+      "id": "q31",
+      "topic": "percentages",
+      "level": 2,
+      "question": "Rs 600 is divided in the ratio 2:3. What is the larger share?",
+      "options": [
+        "Rs 400",
+        "Rs 240",
+        "Rs 300",
+        "Rs 360"
+      ],
+      "correct_index": 3,
+      "explanation": "Each part = 120, so 3 parts = 360."
+    },
+    {
+      "id": "q32",
+      "topic": "percentages",
+      "level": 2,
+      "question": "15 is what percent of 60?",
+      "options": [
+        "25%",
+        "40%",
+        "15%",
+        "4%"
+      ],
+      "correct_index": 0,
+      "explanation": "15/60 = 1/4 = 25%."
+    },
+    {
+      "id": "q33",
+      "topic": "percentages",
+      "level": 3,
+      "question": "A price is increased by 20% and then decreased by 20%. What is the net change?",
+      "options": [
+        "40% decrease",
+        "No change",
+        "4% decrease",
+        "4% increase"
+      ],
+      "correct_index": 2,
+      "explanation": "1.2 x 0.8 = 0.96, a 4% decrease."
+    },
+    {
+      "id": "q34",
+      "topic": "percentages",
+      "level": 3,
+      "question": "What is the simple interest on Rs 5000 at 8% per year for 3 years?",
+      "options": [
+        "Rs 400",
+        "Rs 6200",
+        "Rs 1200",
+        "Rs 1000"
+      ],
+      "correct_index": 2,
+      "explanation": "5000 x 8 x 3 / 100 = 1200."
+    },
+    {
+      "id": "q35",
+      "topic": "percentages",
+      "level": 3,
+      "question": "A population of 20,000 grows 10% each year (compounded). What is it after 2 years?",
+      "options": [
+        "24,000",
+        "22,000",
+        "24,200",
+        "24,400"
+      ],
+      "correct_index": 2,
+      "explanation": "20000 x 1.1 x 1.1 = 24200."
+    },
+    {
+      "id": "q36",
+      "topic": "percentages",
+      "level": 3,
+      "question": "A:B = 2:3 and B:C = 4:5. What is A:B:C?",
+      "options": [
+        "2:3:5",
+        "8:12:20",
+        "8:12:15",
+        "2:4:5"
+      ],
+      "correct_index": 2,
+      "explanation": "Make B equal (12): A = 8, B = 12, C = 15."
+    },
+    {
+      "id": "q37",
+      "topic": "geometry",
+      "level": 1,
+      "question": "What is the sum of the angles of a triangle?",
+      "options": [
+        "180 degrees",
+        "360 degrees",
+        "90 degrees",
+        "270 degrees"
+      ],
+      "correct_index": 0,
+      "explanation": "Always 180 degrees."
+    },
+    {
+      "id": "q38",
+      "topic": "geometry",
+      "level": 1,
+      "question": "What is the area of a rectangle 8 cm by 5 cm?",
+      "options": [
+        "13 sq cm",
+        "26 sq cm",
+        "80 sq cm",
+        "40 sq cm"
+      ],
+      "correct_index": 3,
+      "explanation": "Length x breadth = 40."
+    },
+    {
+      "id": "q39",
+      "topic": "geometry",
+      "level": 1,
+      "question": "How many sides does a hexagon have?",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "correct_index": 0,
+      "explanation": "Hex means six."
+    },
+    {
+      "id": "q40",
+      "topic": "geometry",
+      "level": 1,
+      "question": "What is the perimeter of a square with side 7 cm?",
+      "options": [
+        "28 cm",
+        "14 cm",
+        "21 cm",
+        "49 cm"
+      ],
+      "correct_index": 0,
+      "explanation": "4 x 7 = 28."
+    },
+    {
+      "id": "q41",
+      "topic": "geometry",
+      "level": 2,
+      "question": "What is the area of a triangle with base 10 cm and height 6 cm?",
+      "options": [
+        "30 sq cm",
+        "16 sq cm",
+        "60 sq cm",
+        "15 sq cm"
+      ],
+      "correct_index": 0,
+      "explanation": "1/2 x 10 x 6 = 30."
+    },
+    {
+      "id": "q42",
+      "topic": "geometry",
+      "level": 2,
+      "question": "Two angles of a triangle are 50 and 60 degrees. What is the third?",
+      "options": [
+        "130 degrees",
+        "80 degrees",
+        "70 degrees",
+        "110 degrees"
+      ],
+      "correct_index": 2,
+      "explanation": "180 - 110 = 70."
+    },
+    {
+      "id": "q43",
+      "topic": "geometry",
+      "level": 2,
+      "question": "What is the area of a parallelogram with base 12 cm and height 5 cm?",
+      "options": [
+        "120 sq cm",
+        "17 sq cm",
+        "60 sq cm",
+        "30 sq cm"
+      ],
+      "correct_index": 2,
+      "explanation": "Base x height = 60."
+    },
+    {
+      "id": "q44",
+      "topic": "geometry",
+      "level": 2,
+      "question": "A cuboid measures 5 cm by 4 cm by 3 cm. What is its volume?",
+      "options": [
+        "60 cu cm",
+        "12 cu cm",
+        "94 cu cm",
+        "20 cu cm"
+      ],
+      "correct_index": 0,
+      "explanation": "Volume = length x breadth x height = 5 x 4 x 3 = 60."
+    },
+    {
+      "id": "q45",
+      "topic": "geometry",
+      "level": 3,
+      "question": "A trapezium has parallel sides 6 cm and 10 cm and height 4 cm. What is its area?",
+      "options": [
+        "32 sq cm",
+        "24 sq cm",
+        "40 sq cm",
+        "64 sq cm"
+      ],
+      "correct_index": 0,
+      "explanation": "1/2 x (6+10) x 4 = 32."
+    },
+    {
+      "id": "q46",
+      "topic": "geometry",
+      "level": 3,
+      "question": "Each exterior angle of a regular polygon is 45 degrees. How many sides does it have?",
+      "options": [
+        "9",
+        "6",
+        "10",
+        "8"
+      ],
+      "correct_index": 3,
+      "explanation": "360 / 45 = 8."
+    },
+    {
+      "id": "q47",
+      "topic": "geometry",
+      "level": 3,
+      "question": "A 6 m by 4 m room is tiled with square tiles of side 50 cm. How many tiles are needed?",
+      "options": [
+        "96",
+        "48",
+        "192",
+        "24"
+      ],
+      "correct_index": 0,
+      "explanation": "Room 24 sq m; each tile 0.25 sq m; 24 / 0.25 = 96."
+    },
+    {
+      "id": "q48",
+      "topic": "geometry",
+      "level": 3,
+      "question": "What is the total surface area of a cuboid 8 cm long, 5 cm wide and 3 cm high?",
+      "options": [
+        "79 sq cm",
+        "158 sq cm",
+        "120 sq cm",
+        "316 sq cm"
+      ],
+      "correct_index": 1,
+      "explanation": "2(lb + bh + lh) = 2(40 + 15 + 24) = 158."
+    }
+  ],
+  "version": "v2"
+}
