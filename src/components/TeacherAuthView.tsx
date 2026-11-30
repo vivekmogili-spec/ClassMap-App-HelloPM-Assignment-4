@@ -7,15 +7,15 @@ import {
 } from 'firebase/auth';
 import { auth, googleProvider } from '../lib/firebase';
 
-const DEMO_EMAIL = 'demo.teacher@classmap.app';
-const DEMO_PASS = 'ClassMapDemo2026!';
-const DEMO_NAME = 'Ms. Sharma';
-
 interface TeacherAuthViewProps {
   onSignedIn: () => void;
+  onDemoLogin: () => void;
 }
 
-export const TeacherAuthView: React.FC<TeacherAuthViewProps> = ({ onSignedIn }) => {
+export const TeacherAuthView: React.FC<TeacherAuthViewProps> = ({
+  onSignedIn,
+  onDemoLogin,
+}) => {
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -81,36 +81,6 @@ export const TeacherAuthView: React.FC<TeacherAuthViewProps> = ({ onSignedIn }) 
     }
   };
 
-  const handleDemoLogin = async () => {
-    setError(null);
-    setMode('signin');
-    setEmail(DEMO_EMAIL);
-    setPassword(DEMO_PASS);
-    setLoading(true);
-    try {
-      try {
-        await signInWithEmailAndPassword(auth, DEMO_EMAIL, DEMO_PASS);
-        onSignedIn();
-      } catch (signInErr) {
-        const code = (signInErr as { code?: string })?.code ?? '';
-        if (
-          code === 'auth/user-not-found' ||
-          code === 'auth/invalid-credential'
-        ) {
-          const cred = await createUserWithEmailAndPassword(auth, DEMO_EMAIL, DEMO_PASS);
-          await updateProfile(cred.user, { displayName: DEMO_NAME });
-          onSignedIn();
-        } else {
-          throw signInErr;
-        }
-      }
-    } catch (err) {
-      handleAuthError(err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleGoogleSignIn = async () => {
     setError(null);
     setLoading(true);
@@ -144,7 +114,7 @@ export const TeacherAuthView: React.FC<TeacherAuthViewProps> = ({ onSignedIn }) 
             </h2>
             <button
               type="button"
-              onClick={handleDemoLogin}
+              onClick={onDemoLogin}
               disabled={loading}
               className="min-h-[44px] px-3 py-2 text-sm font-medium text-[#2F4BD8] hover:underline whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
             >

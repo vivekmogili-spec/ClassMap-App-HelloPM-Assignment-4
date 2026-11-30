@@ -6,6 +6,7 @@ import { TestDoc } from '../types/classmap';
 interface ShareTestViewProps {
   testId: string;
   initialTest?: TestDoc | null;
+  demoMode?: boolean;
   onGoToMap: (testId: string) => void;
   onBack: () => void;
 }
@@ -13,6 +14,7 @@ interface ShareTestViewProps {
 export const ShareTestView: React.FC<ShareTestViewProps> = ({
   testId,
   initialTest,
+  demoMode = false,
   onGoToMap,
   onBack,
 }) => {
@@ -163,11 +165,15 @@ export const ShareTestView: React.FC<ShareTestViewProps> = ({
               >
                 Open student link here
               </a>
-              {isDevPreviewUrl && (
+              {demoMode ? (
+                <p className="text-xs text-[#6B4200]">
+                  Demo mode: test links preview in this browser only. Sign in with Google to share across student phones.
+                </p>
+              ) : isDevPreviewUrl ? (
                 <p className="text-xs text-[#5B5F6B]">
                   Note: Preview URLs only open for you. Use the Shared App URL when sending to students on phones.
                 </p>
-              )}
+              ) : null}
             </div>
           </div>
 

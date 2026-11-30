@@ -15,21 +15,31 @@ interface StudentDetailViewProps {
   teacherId: string;
   testId: string;
   attemptId: string;
+  demoData?: { attempt: AttemptDoc; responses: ResponseDoc[] } | null;
   onBack: () => void;
 }
 
 export const StudentDetailView: React.FC<StudentDetailViewProps> = ({
   teacherId,
   attemptId,
+  demoData,
   onBack,
 }) => {
-  const [attempt, setAttempt] = useState<AttemptDoc | null>(null);
-  const [responses, setResponses] = useState<ResponseDoc[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState<AttemptDoc | null>(demoData?.attempt ?? null);
+  const [responses, setResponses] = useState<ResponseDoc[]>(demoData?.responses ?? []);
+  const [loading, setLoading] = useState(!demoData);
   const [error, setError] = useState<string | null>(null);
   const [expandedOrders, setExpandedOrders] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
+    if (demoData) {
+      setAttempt(demoData.attempt);
+      setResponses(demoData.responses);
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
     let cancelled = false;
     setLoading(true);
     setError(null);
@@ -56,7 +66,7 @@ export const StudentDetailView: React.FC<StudentDetailViewProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [attemptId, teacherId]);
+  }, [attemptId, teacherId, demoData]);
 
   const weakTopics = useMemo(() => {
     if (!attempt) return [];

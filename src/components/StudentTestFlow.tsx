@@ -14,12 +14,15 @@ import {
   ResponseDoc,
   ShareCodeDoc,
   TOPIC_LABELS,
+  TestDoc,
   TopicScores,
 } from '../types/classmap';
 import questionBankData from '../data/questionBank.json';
 
 interface StudentTestFlowProps {
   shareCode: string;
+  demoTest?: TestDoc | null;
+  onDemoSaveAttempt?: (attempt: AttemptDoc, responses: ResponseDoc[]) => void;
 }
 
 const ATTEMPT_STORAGE_PREFIX = 'classmap_attempt_';
@@ -31,7 +34,11 @@ function findBankQuestion(id: string | null): Question | null {
   return list.find((q) => q.id === id) ?? null;
 }
 
-export const StudentTestFlow: React.FC<StudentTestFlowProps> = ({ shareCode }) => {
+export const StudentTestFlow: React.FC<StudentTestFlowProps> = ({
+  shareCode,
+  demoTest,
+  onDemoSaveAttempt,
+}) => {
   const cleanCode = shareCode.trim().toLowerCase();
   const [phase, setPhase] = useState<'loading' | 'invalid' | 'auth_blocked' | 'join' | 'question' | 'finished' | 'error'>('loading');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -70,6 +77,21 @@ export const StudentTestFlow: React.FC<StudentTestFlowProps> = ({ shareCode }) =
     async function init() {
       setPhase('loading');
       setErrorMessage(null);
+
+      if (demoTest) {
+        setStudentUid('demo-student-preview');
+        setTestMeta({
+          testId: demoTest.id,
+          teacherId: demoTest.teacherId,
+          name: demoTest.name,
+          classSubject: demoTest.classSubject,
+          topics: demoTest.topics,
+          shareCode: demoTest.shareCode,
+          createdAt: demoTest.createdAt,
+        });
+        setPhase('join');
+        return;
+      }
 
       await auth.authStateReady();
       if (cancelled) return;
@@ -136,7 +158,7 @@ export const StudentTestFlow: React.FC<StudentTestFlowProps> = ({ shareCode }) =
     return () => {
       cancelled = true;
     };
-  }, [cleanCode]);
+  }, [cleanCode, demoTest]);
 
   const handleStartTest = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -155,6 +177,31 @@ export const StudentTestFlow: React.FC<StudentTestFlowProps> = ({ shareCode }) =
 
     setStarting(true);
     try {
+      if (demoTest) {
+        const createdAttempt: AttemptDoc = {
+          id: `demo-attempt-live-${Date.now()}`,
+          testId: testMeta.testId,
+          teacherId: testMeta.teacherId,
+          studentUid,
+          studentName: trimmed,
+          status: 'in_progress',
+          startedAt: new Date(),
+          finishedAt: null,
+          topicScores: { fractions: 0, equations: 0, percentages: 0, geometry: 0 },
+          totalPoints: 0,
+          isSample: false,
+        };
+        setAttempt(createdAttempt);
+        setResponses([]);
+        onDemoSaveAttempt?.(createdAttempt, []);
+        selectOrRestoreQuestion(createdAttempt.id, 1, []);
+        setSelectedIndex(null);
+        setValidationHint(null);
+        setSaveError(null);
+        setPhase('question');
+        return;
+      }
+
       const { attempt: createdAttempt } = await startStudentAttempt(testMeta, studentUid, trimmed);
       localStorage.setItem(`${ATTEMPT_STORAGE_PREFIX}${cleanCode}`, createdAttempt.id);
       setAttempt(createdAttempt);
@@ -205,10 +252,28 @@ export const StudentTestFlow: React.FC<StudentTestFlowProps> = ({ shareCode }) =
 
     setSaving(true);
     try {
-      const updatedAttempt = await saveStudentResponse(attempt, nextTopicScores, newResponse);
+      let updatedAttempt: AttemptDoc;
+      const updatedResponses = [...responses, newResponse];
+      if (demoTest) {
+        const isFinal = currentOrder >= 12;
+        const nextTotal =
+          nextTopicScores.fractions +
+          nextTopicScores.equations +
+          nextTopicScores.percentages +
+          nextTopicScores.geometry;
+        updatedAttempt = {
+          ...attempt,
+          status: isFinal ? 'finished' : 'in_progress',
+          finishedAt: isFinal ? new Date() : null,
+          topicScores: nextTopicScores,
+          totalPoints: nextTotal,
+        };
+        onDemoSaveAttempt?.(updatedAttempt, updatedResponses);
+      } else {
+        updatedAttempt = await saveStudentResponse(attempt, nextTopicScores, newResponse);
+      }
       localStorage.removeItem(`${PENDING_Q_PREFIX}${attempt.id}_${currentOrder}`);
 
-      const updatedResponses = [...responses, newResponse];
       setAttempt(updatedAttempt);
       setResponses(updatedResponses);
       setSelectedIndex(null);

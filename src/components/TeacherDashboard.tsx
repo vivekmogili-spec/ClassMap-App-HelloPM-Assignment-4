@@ -9,6 +9,7 @@ interface TeacherDashboardProps {
   attempts: AttemptDoc[];
   loading: boolean;
   error: string | null;
+  demoMode?: boolean;
   onCreateTest: () => void;
   onViewMap: (testId: string) => void;
   onSelectStudent: (testId: string, attemptId: string) => void;
@@ -30,6 +31,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   attempts,
   loading,
   error,
+  demoMode = false,
   onCreateTest,
   onViewMap,
   onSelectStudent,
@@ -80,6 +82,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             </button>
           )}
         </div>
+
+        {demoMode && (
+          <div className="bg-[#FCE7B2] text-[#6B4200] text-sm rounded-[10px] px-4 py-3 font-medium">
+            Browser-only demo workspace. Changes stay in this browser; sign out and sign in with Google to save tests and share live student links.
+          </div>
+        )}
 
         {error && (
           <div role="alert" className="bg-[#F8D7D3] text-[#8A1F11] text-sm rounded-[10px] px-4 py-3">

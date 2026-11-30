@@ -21,6 +21,9 @@ interface ClassMapViewProps {
   testId: string;
   initialTest?: TestDoc | null;
   initialAttempts?: AttemptDoc[];
+  demoMode?: boolean;
+  onDemoLoadSample?: (testId: string) => void;
+  onDemoRemoveSample?: (testId: string) => void;
   onSelectStudent: (attemptId: string) => void;
   onBack: () => void;
 }
@@ -32,13 +35,16 @@ export const ClassMapView: React.FC<ClassMapViewProps> = ({
   testId,
   initialTest,
   initialAttempts,
+  demoMode = false,
+  onDemoLoadSample,
+  onDemoRemoveSample,
   onSelectStudent,
   onBack,
 }) => {
   const [test, setTest] = useState<TestDoc | null>(initialTest ?? null);
   const [loadingTest, setLoadingTest] = useState(!initialTest);
   const [attempts, setAttempts] = useState<AttemptDoc[]>(() => initialAttempts ?? []);
-  const [loadingAttempts, setLoadingAttempts] = useState(!initialAttempts);
+  const [loadingAttempts, setLoadingAttempts] = useState(!initialAttempts && !demoMode);
   const [error, setError] = useState<string | null>(null);
 
   const [sortBy, setSortBy] = useState<SortKey>('student');
@@ -77,6 +83,11 @@ export const ClassMapView: React.FC<ClassMapViewProps> = ({
   }, [testId, initialTest]);
 
   useEffect(() => {
+    if (demoMode) {
+      setAttempts(initialAttempts ?? []);
+      setLoadingAttempts(false);
+      return;
+    }
     setLoadingAttempts(true);
     const unsub = subscribeTestAttempts(
       teacherId,
@@ -91,7 +102,7 @@ export const ClassMapView: React.FC<ClassMapViewProps> = ({
       },
     );
     return () => unsub();
-  }, [teacherId, testId]);
+  }, [teacherId, testId, demoMode, initialAttempts]);
 
   const realFinishedAttempts = useMemo(
     () => attempts.filter((a) => !a.isSample && a.status === 'finished'),
@@ -198,6 +209,12 @@ export const ClassMapView: React.FC<ClassMapViewProps> = ({
 
   const handleLoadSample = async () => {
     setError(null);
+    if (demoMode && onDemoLoadSample) {
+      onDemoLoadSample(testId);
+      setSampleToggledByUser(true);
+      setShowSample(true);
+      return;
+    }
     setSampleBusy(true);
     try {
       await loadSampleClassForTest(testId, teacherId);
@@ -212,6 +229,12 @@ export const ClassMapView: React.FC<ClassMapViewProps> = ({
 
   const handleRemoveSample = async () => {
     setError(null);
+    if (demoMode && onDemoRemoveSample) {
+      onDemoRemoveSample(testId);
+      setSampleToggledByUser(false);
+      setShowSample(false);
+      return;
+    }
     setSampleBusy(true);
     try {
       await removeSampleClassForTest(testId, teacherId);

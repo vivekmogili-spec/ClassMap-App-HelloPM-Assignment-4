@@ -5,12 +5,14 @@ import { TOPICS, TOPIC_LABELS, TestDoc } from '../types/classmap';
 
 interface CreateTestViewProps {
   teacherId: string;
+  onDemoCreate?: (name: string, classSubject: string) => TestDoc;
   onCreated: (test: TestDoc) => void;
   onBack: () => void;
 }
 
 export const CreateTestView: React.FC<CreateTestViewProps> = ({
   teacherId,
+  onDemoCreate,
   onCreated,
   onBack,
 }) => {
@@ -33,7 +35,9 @@ export const CreateTestView: React.FC<CreateTestViewProps> = ({
 
     setSubmitting(true);
     try {
-      const created = await createTest(teacherId, trimmedName, classSubject);
+      const created = onDemoCreate
+        ? onDemoCreate(trimmedName, classSubject)
+        : await createTest(teacherId, trimmedName, classSubject);
       onCreated(created);
     } catch {
       setSubmitError('Could not create the test. Check your connection and try again.');

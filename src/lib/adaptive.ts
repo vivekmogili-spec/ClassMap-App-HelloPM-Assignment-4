@@ -175,41 +175,50 @@ export interface GeneratedSampleAttempt {
   responses: Omit<ResponseDoc, 'teacherId' | 'studentUid'>[];
 }
 
+export function generateResponsesForScores(
+  scores: TopicScores,
+  seedOffset = 0,
+): Omit<ResponseDoc, 'teacherId' | 'studentUid'>[] {
+  const responses: Omit<ResponseDoc, 'teacherId' | 'studentUid'>[] = [];
+  const usedQuestionIds = new Set<string>();
+  let order = 1;
+
+  for (const topic of TOPICS) {
+    const targetScore = scores[topic];
+    const path = SCORE_PATHS[targetScore];
+    if (!path) {
+      throw new Error(`Unsupported score ${targetScore} for ${topic}`);
+    }
+    for (let stepIdx = 0; stepIdx < path.length; stepIdx++) {
+      const step = path[stepIdx];
+      const pool = questionBank.questions.filter(
+        (q) => q.topic === topic && q.level === step.level && !usedQuestionIds.has(q.id),
+      );
+      const picked = pool[(seedOffset + stepIdx) % pool.length] ?? pool[0];
+      usedQuestionIds.add(picked.id);
+      const selectedIndex = step.correct
+        ? picked.correct_index
+        : (picked.correct_index + 1) % 4;
+
+      responses.push({
+        questionId: picked.id,
+        topic,
+        level: step.level,
+        order,
+        selectedIndex,
+        correct: step.correct,
+        points: step.correct ? step.level : 0,
+      });
+      order += 1;
+    }
+  }
+
+  return responses;
+}
+
 export function buildSampleClassData(): GeneratedSampleAttempt[] {
   return SAMPLE_CLASS_SPECS.map((spec, studentIdx) => {
-    const responses: Omit<ResponseDoc, 'teacherId' | 'studentUid'>[] = [];
-    const usedQuestionIds = new Set<string>();
-    let order = 1;
-
-    for (const topic of TOPICS) {
-      const targetScore = spec.scores[topic];
-      const path = SCORE_PATHS[targetScore];
-      if (!path) {
-        throw new Error(`Unsupported sample score ${targetScore} for ${topic}`);
-      }
-      for (let stepIdx = 0; stepIdx < path.length; stepIdx++) {
-        const step = path[stepIdx];
-        const pool = questionBank.questions.filter(
-          (q) => q.topic === topic && q.level === step.level && !usedQuestionIds.has(q.id),
-        );
-        const picked = pool[(studentIdx + stepIdx) % pool.length] ?? pool[0];
-        usedQuestionIds.add(picked.id);
-        const selectedIndex = step.correct
-          ? picked.correct_index
-          : (picked.correct_index + 1) % 4;
-
-        responses.push({
-          questionId: picked.id,
-          topic,
-          level: step.level,
-          order,
-          selectedIndex,
-          correct: step.correct,
-          points: step.correct ? step.level : 0,
-        });
-        order += 1;
-      }
-    }
+    const responses = generateResponsesForScores(spec.scores, studentIdx);
 
     const totalPoints =
       spec.scores.fractions +
