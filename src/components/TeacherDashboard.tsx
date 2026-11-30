@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AttemptDoc, TestDoc } from '../types/classmap';
+import { ClassPerformanceDashboard } from './ClassPerformanceDashboard';
 
 interface TeacherDashboardProps {
   teacherName: string;
@@ -10,6 +11,7 @@ interface TeacherDashboardProps {
   error: string | null;
   onCreateTest: () => void;
   onViewMap: (testId: string) => void;
+  onSelectStudent: (testId: string, attemptId: string) => void;
   onSignOut: () => void;
 }
 
@@ -30,6 +32,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   error,
   onCreateTest,
   onViewMap,
+  onSelectStudent,
   onSignOut,
 }) => {
   const getFinishedCounts = (testId: string) => {
@@ -42,7 +45,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   return (
     <div className="min-h-screen bg-[#F7F7F4] text-[#1A1C22]">
       <header className="border-b border-[#E3E3DD] bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 min-h-[56px] flex items-center justify-between gap-4">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 min-h-[56px] flex items-center justify-between gap-4">
           <span className="text-base font-semibold tracking-tight text-[#1A1C22] whitespace-nowrap">
             ClassMap
           </span>
@@ -59,7 +62,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-[#1A1C22]">
@@ -150,6 +153,15 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             </div>
           )}
         </section>
+
+        {!loading && (tests.length > 0 || attempts.length > 0) && (
+          <ClassPerformanceDashboard
+            tests={tests}
+            attempts={attempts}
+            onSelectStudent={onSelectStudent}
+            onOpenClassMap={onViewMap}
+          />
+        )}
       </main>
     </div>
   );

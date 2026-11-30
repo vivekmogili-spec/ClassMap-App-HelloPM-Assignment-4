@@ -14,6 +14,7 @@ import {
   TestDoc,
   TopicKey,
 } from '../types/classmap';
+import { ClassPerformanceDashboard } from './ClassPerformanceDashboard';
 
 interface ClassMapViewProps {
   teacherId: string;
@@ -41,6 +42,7 @@ export const ClassMapView: React.FC<ClassMapViewProps> = ({
   const [error, setError] = useState<string | null>(null);
 
   const [sortBy, setSortBy] = useState<SortKey>('student');
+  const [viewMode, setViewMode] = useState<'heatmap' | 'table'>('heatmap');
   const [showSample, setShowSample] = useState<boolean>(false);
   const [sampleToggledByUser, setSampleToggledByUser] = useState<boolean>(false);
   const [sampleBusy, setSampleBusy] = useState(false);
@@ -396,33 +398,71 @@ export const ClassMapView: React.FC<ClassMapViewProps> = ({
               </div>
             </section>
 
-            <section className="space-y-3" aria-label="Score legend and sorting">
+            <section className="space-y-4" aria-label="Class map visualizations and score table">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-3 text-sm">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-block w-3 h-3 rounded-[3px] bg-[#F8D7D3] border border-[#8A1F11]/20" aria-hidden="true" />
-                    <span className="text-[#1A1C22]">Weak 0-3</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-block w-3 h-3 rounded-[3px] bg-[#FCE7B2] border border-[#6B4200]/20" aria-hidden="true" />
-                    <span className="text-[#1A1C22]">Okay 4-5</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="inline-block w-3 h-3 rounded-[3px] bg-[#CDE8D1] border border-[#1B5428]/20" aria-hidden="true" />
-                    <span className="text-[#1A1C22]">Strong 8</span>
-                  </span>
-                  <span className="text-[#5B5F6B]">Max 8 pts per topic</span>
+                <div className="inline-flex items-center gap-1 p-1 bg-white border border-[#E3E3DD] rounded-[10px]">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('heatmap')}
+                    className={`min-h-[38px] px-3 py-1.5 rounded-[8px] text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      viewMode === 'heatmap'
+                        ? 'bg-[#2F4BD8] text-white'
+                        : 'text-[#5B5F6B] hover:text-[#1A1C22]'
+                    }`}
+                  >
+                    Heatmap &amp; averages
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('table')}
+                    className={`min-h-[38px] px-3 py-1.5 rounded-[8px] text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      viewMode === 'table'
+                        ? 'bg-[#2F4BD8] text-white'
+                        : 'text-[#5B5F6B] hover:text-[#1A1C22]'
+                    }`}
+                  >
+                    Score table
+                  </button>
                 </div>
 
-                <p className="text-sm text-[#5B5F6B]">{sortLabel}</p>
+                {viewMode === 'table' && (
+                  <p className="text-sm text-[#5B5F6B]">{sortLabel}</p>
+                )}
               </div>
 
-              <p className="text-xs text-[#5B5F6B] sm:hidden">
-                Swipe table sideways to see all 4 topics and total.
-              </p>
+              {viewMode === 'heatmap' ? (
+                <ClassPerformanceDashboard
+                  tests={[test]}
+                  attempts={attempts}
+                  fixedTestId={test.id}
+                  externalShowSample={showSample}
+                  hideControlsBar
+                  onSelectStudent={(_tId, attemptId) => onSelectStudent(attemptId)}
+                />
+              ) : (
+                <>
+                  <div className="flex flex-wrap items-center gap-3 text-sm">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="inline-block w-3 h-3 rounded-[3px] bg-[#F8D7D3] border border-[#8A1F11]/20" aria-hidden="true" />
+                      <span className="text-[#1A1C22]">Weak 0-3</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="inline-block w-3 h-3 rounded-[3px] bg-[#FCE7B2] border border-[#6B4200]/20" aria-hidden="true" />
+                      <span className="text-[#1A1C22]">Okay 4-5</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="inline-block w-3 h-3 rounded-[3px] bg-[#CDE8D1] border border-[#1B5428]/20" aria-hidden="true" />
+                      <span className="text-[#1A1C22]">Strong 8</span>
+                    </span>
+                    <span className="text-[#5B5F6B]">Max 8 pts per topic</span>
+                  </div>
 
-              <div className="bg-white border border-[#E3E3DD] rounded-[10px] overflow-x-auto">
-                <table className="w-full border-collapse text-left min-w-[580px]">
+                  <p className="text-xs text-[#5B5F6B] sm:hidden">
+                    Swipe table sideways to see all 4 topics and total.
+                  </p>
+
+                  <div className="bg-white border border-[#E3E3DD] rounded-[10px] overflow-x-auto">
+                    <table className="w-full border-collapse text-left min-w-[580px]">
                   <thead>
                     <tr className="border-b border-[#E3E3DD] bg-[#F7F7F4]/60">
                       <th scope="col" className="sticky left-0 z-10 bg-[#F7F7F4] p-0 border-r border-[#E3E3DD]">
@@ -532,8 +572,10 @@ export const ClassMapView: React.FC<ClassMapViewProps> = ({
                       </td>
                     </tr>
                   </tfoot>
-                </table>
-              </div>
+                    </table>
+                  </div>
+                </>
+              )}
             </section>
           </>
         )}

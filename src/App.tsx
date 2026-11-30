@@ -192,6 +192,7 @@ function MainApp() {
     const initialAttempts = attempts.filter((a) => a.testId === route.testId);
     return (
       <ClassMapView
+        key={route.testId}
         teacherId={user.uid}
         testId={route.testId}
         initialTest={found}
@@ -222,6 +223,7 @@ function MainApp() {
       error={dataError}
       onCreateTest={() => navigate('/create')}
       onViewMap={(testId) => navigate(`/map/${testId}`)}
+      onSelectStudent={(testId, attemptId) => navigate(`/map/${testId}/${attemptId}`)}
       onSignOut={handleSignOut}
     />
   );
